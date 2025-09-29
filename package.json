@@ -1,0 +1,45 @@
+{
+  "name": "vapi-ghl-intelligent-integration-v3",
+  "version": "3.0.0",
+  "description": "VAPI-GoHighLevel Integration V3 - Stable Build with Fixed Call Attempt Counter and VAPI Tool Configuration",
+  "main": "index.js",
+  "scripts": {
+    "deploy": "zip -r lambda-deployment.zip index.js && aws lambda update-function-code --function-name vapi-ghl-integration --zip-file fileb://lambda-deployment.zip --region us-east-2",
+    "test": "node -c index.js"
+  },
+  "keywords": [
+    "vapi",
+    "gohighlevel",
+    "aws-lambda",
+    "voice-ai",
+    "crm-integration",
+    "appointment-booking"
+  ],
+  "author": "Rich Marin",
+  "license": "MIT",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "@aws-sdk/client-ssm": "^3.400.0",
+    "@aws-sdk/client-secrets-manager": "^3.400.0",
+    "@aws-sdk/client-cloudwatch": "^3.400.0"
+  },
+  "aws": {
+    "runtime": "nodejs22.x",
+    "memorySize": 192,
+    "timeout": 60,
+    "region": "us-east-2"
+  },
+  "buildInfo": {
+    "buildDate": "2025-09-28T03:30:00Z",
+    "buildNumber": "v3.0.0",
+    "fixes": [
+      "Fixed Call Attempt Counter using v2 note-counting approach",
+      "Fixed VAPI GHL tools by removing incorrect parameter definitions",
+      "Restored appointment booking functionality",
+      "Maintained all working field extraction patterns"
+    ]
+  }
+}
